@@ -1,44 +1,33 @@
 # Bautista Suarez
 
-Data Scientist & Backend Developer based in Argentina (GMT-3).
+**Data Scientist & Backend Developer** · Argentina (GMT-3)
 
-I build end-to-end data products — from raw signals and predictive models to decision-ready dashboards. I care about clean pipelines, honest evaluation, and outputs that actually support decisions.
+I turn messy data into clear decisions: exploratory analysis, predictive models, and dashboards people actually use. I come from backend engineering, so I care about the pipeline and the deployment as much as the model. Clean data work, honest evaluation, and delivery that supports a real decision.
 
-[Portfolio](https://bau-sua.github.io) · [Schedule a call](https://calendly.com/devbautistasuarez/30min) · [Email](mailto:devbautistasuarez@gmail.com)
+## Links
 
-Site also available in Spanish: [bau-sua.github.io/es/](https://bau-sua.github.io/es/)
+- **Portfolio** - [English](https://bau-sua.github.io/Bau-sua/) · [Español](https://bau-sua.github.io/Bau-sua/es/)
+- **Book a call** - [calendly.com/devbautistasuarez/30min](https://calendly.com/devbautistasuarez/30min)
+- **Email** - [devbautistasuarez@gmail.com](mailto:devbautistasuarez@gmail.com)
 
-## Featured work
+## What I do
 
-### A-01 / PumpGuard — 7-day pump failure risk
-
-A daily ranking system that prioritizes oil pumps by failure risk, weighted by operational criticality.
-
-- Leakage-safe rolling features, a time-based split, and LightGBM with Platt calibration.
-- PR-AUC 0.657 vs 0.096 for the maintenance-calendar baseline; Recall@5 0.875; Brier 0.0169.
-- TreeSHAP explanations and a Streamlit dashboard that turns the model into a maintainer's workflow.
-
-[Case study](https://bau-sua.github.io/work/pumpguard/) · [Code](https://github.com/Bau-sua/pumpguard) · [Live demo](https://pumpguard.streamlit.app/)
+- **Data analysis** - exploratory analysis, SQL and Python workflows, and clear answers to messy business questions.
+- **Predictive modeling** - leakage-aware models, honest evaluation, and outputs that support real decisions.
+- **AI and automation** - practical AI systems and automations that connect models to useful workflows.
+- **Data apps and APIs** - decision-ready dashboards and backend services that make data usable by people and systems.
 
 ## Stack
 
-Python, SQL, pandas, scikit-learn, LightGBM, Streamlit, Altair, FastAPI, LangGraph, CrewAI, pytest
+`Python` `SQL` `Pandas` `scikit-learn` `Streamlit` `LangGraph` `CrewAI` `FastAPI` `pytest` `Git`
 
 ## Background
 
-Self-taught. 3 years of backend engineering, 1 year of data analysis, and 1 year of AI engineering — now focused on data science.
+Self-taught. Three years of backend engineering, one year of data analysis, and one year of AI engineering, now focused on data science.
 
 ## Elsewhere
 
-[GitHub](https://github.com/Bau-sua) · [LinkedIn](https://www.linkedin.com/in/bautistasuarez/) · [X](https://x.com/baudev_) · [Upwork](https://www.upwork.com/freelancers/~0130f4690f639ab2c7?mp_source=share)
-
-## Run locally
-
-This repository holds the portfolio site (Astro, static output).
-
-```bash
-npm install
-npm run dev
-```
-
-`npm run check` runs the type check; `npm run build` writes the static site to `dist/`.
+- [GitHub](https://github.com/Bau-sua)
+- [LinkedIn](https://www.linkedin.com/in/bautistasuarez/)
+- [X](https://x.com/baudev_)
+- [Upwork](https://www.upwork.com/freelancers/~0130f4690f639ab2c7?mp_source=share)
