@@ -50,7 +50,7 @@ export const ui = {
     'label.category': 'Category',
     'label.status': 'Status',
     'label.outcome': 'Outcome',
-    'lang.switch': 'Espanol',
+    'lang.switch': 'Español',
     '404.title': 'Page not found',
     '404.body': 'The page you are looking for does not exist.',
     '404.cta': 'Back home'
