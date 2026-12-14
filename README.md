@@ -1,48 +1,44 @@
-# Bautista Suarez - AI Engineer
+# Bautista Suarez
 
-## Hi there! 👋 I'm Bautista Suarez
+Data Scientist & Backend Developer based in Argentina (GMT-3).
 
-AI Engineer specializing in **Python 🐍, Go, and Rust**. I help companies **save time and money** with intelligent automations, AI agents, and scalable workflows. Lifelong Python enthusiast!
+I build end-to-end data products — from raw signals and predictive models to decision-ready dashboards. I care about clean pipelines, honest evaluation, and outputs that actually support decisions.
 
-- **Experience**: 3 years Backend | 1 year Data Analysis | 1 year AI Engineering
-- 🌱 **Currently**: Building multi-tool agents and LangGraph orchestrations
-- 💬 **Ask me about**: CrewAI, FastAPI, N8N, or integrating LLMs in production
-- ⚡ **Fun fact**: My first Python script almost automated my morning coffee (close enough).
+[Portfolio](https://bau-sua.github.io) · [Schedule a call](https://calendly.com/devbautistasuarez/30min) · [Email](mailto:devbautistasuarez@gmail.com)
 
-### 🛠️ Tech Stack
-<div align="center">
+Site also available in Spanish: [bau-sua.github.io/es/](https://bau-sua.github.io/es/)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Golang](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+## Featured work
 
-![CrewAI](https://img.shields.io/badge/CrewAI-FF6B35?style=for-the-badge&logo=crewai&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-6652DC?style=for-the-badge&logo=langgraph&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C1D1F?style=for-the-badge&logo=langchain&logoColor=white)
-![N8N](https://img.shields.io/badge/n8n-FF6200?style=for-the-badge&logo=n8n&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=Streamlit&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+### A-01 / PumpGuard — 7-day pump failure risk
 
-</div>
+A daily ranking system that prioritizes oil pumps by failure risk, weighted by operational criticality.
 
-### 🎯 Expertise Levels
-<div align="center">
+- Leakage-safe rolling features, a time-based split, and LightGBM with Platt calibration.
+- PR-AUC 0.657 vs 0.096 for the maintenance-calendar baseline; Recall@5 0.875; Brier 0.0169.
+- TreeSHAP explanations and a Streamlit dashboard that turns the model into a maintainer's workflow.
 
-**🟢 Expert**: Python, Go, Rust, CrewAI, Pandas, NumPy  
-**🟡 Intermediate**: LangGraph, LangChain, Streamlit
+[Case study](https://bau-sua.github.io/work/pumpguard/) · [Code](https://github.com/Bau-sua/pumpguard) · [Live demo](https://pumpguard.streamlit.app/)
 
-</div>
+## Stack
 
-### 📫 Let's Connect
-<div align="center">
+Python, SQL, pandas, scikit-learn, LightGBM, Streamlit, Altair, FastAPI, LangGraph, CrewAI, pytest
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bautistasuarez/)
-[![X (Twitter)](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/baudev_)
-[![Upwork](https://img.shields.io/badge/Upwork-0E29A8?style=for-the-badge&logo=Upwork&logoColor=white)](https://www.upwork.com/freelancers/~0130f4690f639ab2c7?mp_source=share)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:devbautistasuarez@gmail.com)
+## Background
 
-</div>
+Self-taught. 3 years of backend engineering, 1 year of data analysis, and 1 year of AI engineering — now focused on data science.
 
-Thanks for stopping by! 🚀
+## Elsewhere
+
+[GitHub](https://github.com/Bau-sua) · [LinkedIn](https://www.linkedin.com/in/bautistasuarez/) · [X](https://x.com/baudev_) · [Upwork](https://www.upwork.com/freelancers/~0130f4690f639ab2c7?mp_source=share)
+
+## Run locally
+
+This repository holds the portfolio site (Astro, static output).
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run check` runs the type check; `npm run build` writes the static site to `dist/`.
