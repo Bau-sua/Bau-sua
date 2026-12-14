@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { getLocaleFromUrl, t, localePath, switchLocalePath, alternateLinks } from '../i18n/utils';
+import { getLocaleFromUrl, t, localePath, switchLocalePath, alternateLinks, withBase } from '../i18n/utils';
 import { CONTACT } from '../config';
 import type { Locale } from '../i18n/ui';
 
@@ -15,9 +15,12 @@ interface Props {
 const locale = Astro.props.locale ?? getLocaleFromUrl(Astro.url);
 const { title, description, image = '/og-default.svg', type = 'website' } = Astro.props;
 const site = Astro.site ?? new URL('https://bau-sua.github.io');
-const canonical = new URL(Astro.url.pathname, site).toString();
+const canonicalPath = /\.[a-z0-9]+$/i.test(Astro.url.pathname)
+  ? Astro.url.pathname
+  : `${Astro.url.pathname.replace(/\/+$/, '')}/`;
+const canonical = new URL(canonicalPath, site).toString();
 const alternates = alternateLinks(Astro.url.pathname, site);
-const ogImage = new URL(image, site).toString();
+const ogImage = new URL(withBase(image), site).toString();
 const nav = [
   { key: 'nav.home', path: '/' },
   { key: 'nav.work', path: '/work' },
@@ -33,7 +36,7 @@ const switchPath = switchLocalePath(Astro.url);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />

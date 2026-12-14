@@ -1,5 +1,5 @@
 ---
-import { t, localePath } from '../i18n/utils';
+import { t, localePath, withBase } from '../i18n/utils';
 import type { Locale } from '../i18n/ui';
 
 interface Props {
@@ -22,7 +22,7 @@ const href = localePath(p.locale, `/work/${p.slug}`);
 <article class:list={['project-card', { featured: p.featured }]}>
   <a class="project-media" href={href} aria-label={p.title}>
     <div class="media-inner">
-      <img src={p.cover} alt={p.coverAlt} loading={p.featured ? 'eager' : 'lazy'} width="1600" height="1000" />
+      <img src={withBase(p.cover)} alt={p.coverAlt} loading={p.featured ? 'eager' : 'lazy'} width="1600" height="1000" />
     </div>
     <div class="media-overlay">
       <span class="mono">{p.index}</span>

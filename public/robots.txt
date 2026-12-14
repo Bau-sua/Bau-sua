@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bau-sua.github.io/sitemap-index.xml
+Sitemap: https://bau-sua.github.io/Bau-sua/sitemap-index.xml

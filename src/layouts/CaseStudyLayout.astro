@@ -1,7 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import MetricBlock from '../components/MetricBlock.astro';
-import { t, localePath } from '../i18n/utils';
+import { t, localePath, withBase } from '../i18n/utils';
 import type { Locale } from '../i18n/ui';
 
 interface Props {
@@ -94,7 +94,7 @@ const nextCopy = p.locale === 'es'
   <div class="case-cover">
     <div class="container">
       <div class="cover-frame">
-        <img src={p.cover} alt={p.coverAlt} width="2880" height="1900" loading="eager" />
+        <img src={withBase(p.cover)} alt={p.coverAlt} width="2880" height="1900" loading="eager" />
       </div>
       <p class="cover-caption mono">{coverCaption}</p>
     </div>
@@ -107,7 +107,7 @@ const nextCopy = p.locale === 'es'
         <div class="gallery-grid">
           {p.gallery.map((item) => (
             <figure class="gallery-item">
-              <img src={item.src} alt={item.alt} width="2880" height="1900" loading="lazy" />
+              <img src={withBase(item.src)} alt={item.alt} width="2880" height="1900" loading="lazy" />
               {item.caption && <figcaption class="mono">{item.caption}</figcaption>}
             </figure>
           ))}
