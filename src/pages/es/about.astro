@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, localePath } from '../../i18n/utils';
+
+const locale = 'es';
+const stack = ['Python', 'SQL', 'Pandas', 'scikit-learn', 'Streamlit', 'LangGraph', 'CrewAI', 'FastAPI', 'pytest', 'Git'];
+---
+<BaseLayout
+  title="Sobre mi — Bautista Suarez"
+  description="Sobre Bautista Suarez, cientifico de datos y desarrollador backend autodidacta basado en Argentina."
+  locale={locale}
+>
+  <section class="page-hero">
+    <div class="container about-grid">
+      <div>
+        <p class="section-label">A-02 / Sobre mi</p>
+        <h1 class="display">{t(locale, 'about.title')}</h1>
+      </div>
+      <div class="about-intro">
+        <p class="lead">Cientifico de Datos y Desarrollador Backend, radicado en Argentina.</p>
+        <p class="body">Soy Bautista Suarez, cientifico de datos y desarrollador backend autodidacta, radicado en Argentina. Mi base en ingenieria backend, analisis de datos e ingenieria de IA define como trabajo: me importan los pipelines limpios, la evaluacion honesta y las soluciones que realmente ayudan a decidir.</p>
+        <p class="body">Estoy enfocado en ciencia de datos: convertir datos desordenados en insights claros, sistemas predictivos y herramientas utiles. Trabajo principalmente con Python, SQL y tooling moderno de ML/IA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container facts-grid">
+      <div class="fact"><p class="fact-label mono">Base</p><p class="fact-value">3 años de ingenieria backend</p></div>
+      <div class="fact"><p class="fact-label mono">Datos</p><p class="fact-value">1 año de analisis de datos</p></div>
+      <div class="fact"><p class="fact-label mono">IA</p><p class="fact-value">1 año de ingenieria de IA (FDE)</p></div>
+      <div class="fact"><p class="fact-label mono">Foco</p><p class="fact-value">Ciencia de datos</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack-wrap">
+      <div>
+        <p class="section-label">Stack y capacidades</p>
+        <h2 class="display-sm stack-title">De datos crudos a decisiones publicadas.</h2>
+      </div>
+      <div>
+        <p class="lead stack-lead">Las herramientas cambian segun el proyecto, pero la vara es la misma: trabajo con datos prolijo, evaluacion defendible y entrega util.</p>
+        <div class="pills">{stack.map((item) => <span class="pill">{item}</span>)}</div>
+        <div class="about-cta">
+          <a class="btn btn-primary" href={localePath(locale, '/contact')}>Hablemos</a>
+          <a class="btn" href="https://github.com/Bau-sua" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 72px 0 24px; }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: end; }
+  .about-intro .lead { color: var(--text); margin-bottom: 24px; }
+  .body { color: var(--muted); margin-bottom: 18px; max-width: 680px; line-height: 1.85; }
+  .facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .fact { padding-top: 20px; border-top: 1px solid var(--border); }
+  .fact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
+  .fact-value { font-size: 1.1rem; line-height: 1.5; }
+  .stack-wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+  .stack-title { max-width: 560px; }
+  .stack-lead { margin-bottom: 24px; }
+  .about-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+  @media (max-width: 980px) { .about-grid, .stack-wrap { grid-template-columns: 1fr; } .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .facts-grid { grid-template-columns: 1fr; } }
+</style>

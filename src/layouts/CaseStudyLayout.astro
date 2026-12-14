@@ -1,0 +1,201 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import MetricBlock from '../components/MetricBlock.astro';
+import { t, localePath } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  tagline: string;
+  index: string;
+  category: string;
+  year: number;
+  role: string;
+  stack: string[];
+  cover: string;
+  coverAlt: string;
+  gallery?: { src: string; alt: string; caption?: string }[];
+  metrics: { label: string; value: string; note?: string }[];
+  links: { github?: string; demo?: string; notebook?: string };
+}
+
+const p = Astro.props;
+const toc = p.locale === 'es'
+  ? [
+      { href: '#el-problema', label: t(p.locale, 'project.problem') },
+      { href: '#los-datos', label: t(p.locale, 'project.data') },
+      { href: '#el-enfoque', label: t(p.locale, 'project.approach') },
+      { href: '#resultados', label: t(p.locale, 'project.results') },
+      { href: '#limites-y-proximos-pasos', label: t(p.locale, 'project.learnings') }
+    ]
+  : [
+      { href: '#the-problem', label: t(p.locale, 'project.problem') },
+      { href: '#the-data', label: t(p.locale, 'project.data') },
+      { href: '#the-approach', label: t(p.locale, 'project.approach') },
+      { href: '#results', label: t(p.locale, 'project.results') },
+      { href: '#limits-next-steps', label: t(p.locale, 'project.learnings') }
+    ];
+const coverCaption = p.locale === 'es'
+  ? 'Dashboard de PumpGuard — flota priorizada por riesgo de falla a 7 dias.'
+  : 'PumpGuard dashboard — fleet prioritized by 7-day failure risk.';
+const linksNote = p.locale === 'es' ? 'Links pendientes de publicacion.' : 'Links pending publication.';
+const nextTitle = p.locale === 'es' ? 'Mas casos de estudio en camino.' : 'More case studies are on the way.';
+const nextCopy = p.locale === 'es'
+  ? 'Este portfolio esta hecho para crecer — el proximo proyecto va a entrar aca con el mismo nivel de evidencia.'
+  : 'This portfolio is built to grow — the next project will land here with the same level of evidence.';
+---
+<BaseLayout
+  title={`${p.title} — Bautista Suarez`}
+  description={p.tagline}
+  locale={p.locale}
+  image={p.cover}
+  type="article"
+>
+  <section class="case-hero">
+    <div class="container">
+      <a class="back-link mono" href={localePath(p.locale, '/work')}>← {t(p.locale, 'nav.work')}</a>
+      <div class="case-hero-grid">
+        <div>
+          <p class="section-label">{p.index} / {p.category}</p>
+          <h1 class="display case-title">{p.title}</h1>
+          <p class="lead case-tagline">{p.tagline}</p>
+        </div>
+        <div class="case-meta">
+          <div class="meta-block">
+            <p class="meta-label mono">{t(p.locale, 'label.role')}</p>
+            <p class="meta-value">{p.role}</p>
+          </div>
+          <div class="meta-block">
+            <p class="meta-label mono">{t(p.locale, 'label.year')}</p>
+            <p class="meta-value">{p.year}</p>
+          </div>
+          <div class="meta-block">
+            <p class="meta-label mono">{t(p.locale, 'label.stack')}</p>
+            <div class="pills">
+              {p.stack.map((s) => <span class="pill">{s}</span>)}
+            </div>
+          </div>
+          {(p.links.github || p.links.demo || p.links.notebook) && (
+            <div class="meta-block links">
+              {p.links.github && <a class="btn" href={p.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+              {p.links.demo && <a class="btn" href={p.links.demo} target="_blank" rel="noopener noreferrer">Demo</a>}
+              {p.links.notebook && <a class="btn" href={p.links.notebook} target="_blank" rel="noopener noreferrer">Notebook</a>}
+            </div>
+          )}
+          {!p.links.github && !p.links.demo && (
+            <p class="meta-note muted mono">{linksNote}</p>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-cover">
+    <div class="container">
+      <div class="cover-frame">
+        <img src={p.cover} alt={p.coverAlt} width="2880" height="1900" loading="eager" />
+      </div>
+      <p class="cover-caption mono">{coverCaption}</p>
+    </div>
+  </div>
+
+  {p.gallery && p.gallery.length > 0 && (
+    <section class="section case-gallery">
+      <div class="container">
+        <p class="section-label">{t(p.locale, 'project.gallery')}</p>
+        <div class="gallery-grid">
+          {p.gallery.map((item) => (
+            <figure class="gallery-item">
+              <img src={item.src} alt={item.alt} width="2880" height="1900" loading="lazy" />
+              {item.caption && <figcaption class="mono">{item.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.metrics.length > 0 && (
+    <section class="section metrics-section">
+      <div class="container">
+        <p class="section-label">{t(p.locale, 'project.results')}</p>
+        <div class="metrics-grid">
+          {p.metrics.map((m) => <MetricBlock label={m.label} value={m.value} note={m.note} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section case-body">
+    <div class="container case-body-grid">
+      <aside class="case-aside">
+        <p class="section-label">Index</p>
+        <nav class="case-toc mono" aria-label="Case study sections">
+          {toc.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+      </aside>
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-next">
+    <div class="container case-next-inner">
+      <div>
+        <p class="section-label">{t(p.locale, 'project.next')}</p>
+        <h2 class="display-sm">{nextTitle}</h2>
+        <p class="muted next-copy">{nextCopy}</p>
+      </div>
+      <div class="next-actions">
+        <a class="btn" href={localePath(p.locale, '/archive')}>{t(p.locale, 'nav.archive')}</a>
+        <a class="btn btn-primary" href={localePath(p.locale, '/contact')}>{t(p.locale, 'nav.contact')}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .case-hero { padding: 56px 0 40px; }
+  .back-link { display: inline-block; font-size: 12px; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 32px; padding: 8px 0; }
+  .back-link:hover { color: var(--accent); }
+  .case-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: end; }
+  .case-title { margin-bottom: 20px; }
+  .case-tagline { max-width: 640px; }
+  .case-meta { display: grid; gap: 24px; padding: 28px 0 0; }
+  .meta-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 8px; }
+  .meta-value { font-size: 16px; line-height: 1.7; }
+  .meta-block.links { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+  .meta-note { font-size: 11px; letter-spacing: 0.04em; }
+  .case-cover { padding: 16px 0 0; }
+  .cover-frame { border: 1px solid var(--border); background: #0a0c10; overflow: hidden; }
+  .cover-frame img { width: 100%; height: auto; display: block; }
+  .cover-caption { margin-top: 14px; font-size: 11px; color: #7f8790; letter-spacing: 0.06em; text-transform: uppercase; }
+  .case-gallery { padding-top: 72px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .gallery-item { margin: 0; border: 1px solid var(--border); background: #0a0c10; }
+  .gallery-item img { width: 100%; height: auto; display: block; }
+  .gallery-item figcaption { padding: 14px 16px 16px; font-size: 11px; color: #7f8790; letter-spacing: 0.06em; line-height: 1.6; text-transform: uppercase; }
+  .metrics-section { padding-top: 72px; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .case-body-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .case-aside { position: sticky; top: 96px; }
+  .case-toc { display: flex; flex-direction: column; gap: 12px; }
+  .case-toc a { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; line-height: 1.6; }
+  .case-toc a:hover { color: var(--accent); }
+  .prose { max-width: 760px; }
+  .prose :global(h2) { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 500; margin: 56px 0 18px; padding-top: 24px; border-top: 1px solid var(--border); scroll-margin-top: 96px; }
+  .prose :global(h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+  .prose :global(p) { color: #c9d1d8; margin: 0 0 18px; font-size: 1.02rem; line-height: 1.85; }
+  .prose :global(ul) { margin: 0 0 20px; padding-left: 20px; color: #c9d1d8; }
+  .prose :global(li) { margin-bottom: 10px; line-height: 1.75; padding-left: 6px; }
+  .prose :global(li::marker) { color: var(--accent); }
+  .prose :global(strong) { color: var(--text); font-weight: 500; }
+  .prose :global(code) { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.9em; background: rgba(125, 211, 224, 0.08); padding: 2px 6px; color: #d7ecef; }
+  .case-next-inner { display: flex; justify-content: space-between; gap: 32px; align-items: flex-end; }
+  .next-copy { margin-top: 18px; max-width: 520px; }
+  .next-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 980px) { .case-hero-grid, .case-body-grid { grid-template-columns: 1fr; } .case-aside { position: static; } .case-toc { flex-direction: row; flex-wrap: wrap; gap: 10px 18px; } .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .case-next-inner { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 640px) { .metrics-grid { grid-template-columns: 1fr; gap: 8px; } .gallery-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { t, localePath } from '../../i18n/utils';
+import { CONTACT } from '../../config';
+
+const locale = 'es';
+const projects = (await getCollection('projects', ({ data }) => data.locale === locale && data.status === 'published'))
+  .sort((a, b) => a.data.index.localeCompare(b.data.index));
+const featured = projects.find((p) => p.data.featured) ?? projects[0];
+const capabilities = [
+  { title: 'Analisis de datos', body: 'Analisis exploratorio, flujos en SQL/Python y respuestas claras a preguntas de negocio desordenadas.' },
+  { title: 'Modelado predictivo', body: 'Modelos sin leakage, evaluacion honesta y resultados que apoyan decisiones reales.' },
+  { title: 'IA y automatizacion', body: 'Sistemas de IA practicos y automatizaciones que conectan modelos con flujos utiles.' },
+  { title: 'Data apps y APIs', body: 'Dashboards para decidir y servicios backend que hacen que los datos sean usables por personas y sistemas.' }
+];
+const stack = ['Python', 'SQL', 'Pandas', 'scikit-learn', 'Streamlit', 'LangGraph / CrewAI', 'FastAPI'];
+---
+<BaseLayout
+  title="Bautista Suarez"
+  description="Bautista Suarez construye productos de datos de punta a punta: desde analisis y modelos predictivos hasta dashboards listos para tomar decisiones."
+  locale={locale}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <p class="section-label">A-01 / Portfolio</p>
+        <p class="eyebrow">{t(locale, 'hero.eyebrow')}</p>
+        <h1 class="display hero-title">{t(locale, 'hero.title')}</h1>
+      </div>
+      <div class="hero-side">
+        <p class="lead hero-sub">{t(locale, 'hero.subtitle')}</p>
+        <p class="hero-body">{t(locale, 'hero.body')}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={CONTACT.calendly} target="_blank" rel="noopener noreferrer">{t(locale, 'hero.primary')}</a>
+          <a class="btn" href={localePath(locale, '/work')}>{t(locale, 'hero.secondary')}</a>
+        </div>
+        <div class="hero-meta mono">
+          <span>Argentina</span>
+          <span>GMT-3</span>
+          <span>Disponible para freelance y roles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="section">
+      <div class="container">
+        <p class="section-label">{t(locale, 'section.featured')}</p>
+        <ProjectCard
+          locale={locale}
+          slug={featured.data.slug}
+          index={featured.data.index}
+          title={featured.data.title}
+          tagline={featured.data.tagline}
+          category={featured.data.category}
+          year={featured.data.year}
+          stack={featured.data.stack}
+          cover={featured.data.cover}
+          coverAlt={featured.data.coverAlt}
+          metrics={featured.data.metrics}
+          featured={true}
+        />
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">{t(locale, 'section.selected')}</p>
+        <a class="btn btn-ghost mono" href={localePath(locale, '/archive')}>Archivo <span aria-hidden="true">++</span></a>
+      </div>
+      <div class="work-list">
+        {projects.map((project) => (
+          <a class="work-row" href={localePath(locale, `/work/${project.data.slug}`)}>
+            <span class="work-index mono">{project.data.index}</span>
+            <span class="work-name">{project.data.title}</span>
+            <span class="work-cat muted">{project.data.category}</span>
+            <span class="work-outcome muted">{project.data.cardSummary}</span>
+            <span class="work-year mono">{project.data.year}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="section-label">{t(locale, 'section.capabilities')}</p>
+      <div class="cap-grid">
+        {capabilities.map((item, i) => (
+          <div class="cap-item">
+            <p class="cap-num mono">0{i + 1}</p>
+            <h2 class="cap-title">{item.title}</h2>
+            <p class="muted">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack-grid">
+      <div>
+        <p class="section-label">{t(locale, 'section.stack')}</p>
+        <h2 class="display-sm stack-title">Profundidad tecnica, mentalidad de producto.</h2>
+      </div>
+      <div>
+        <p class="lead stack-lead">Autodidacta, con 3 años en ingenieri­a backend, 1 año en analisis de datos y 1 año en ingenieri­a de IA (FDE) hoy enfocado en ciencia de datos.</p>
+        <div class="pills">
+          {stack.map((item) => <span class="pill">{item}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="container closing-inner">
+      <div>
+        <p class="section-label">{t(locale, 'section.contact')}</p>
+        <h2 class="display-sm">Convirtamos datos desordenados en una decision clara.</h2>
+      </div>
+      <a class="btn btn-primary" href={`mailto:${CONTACT.email}?subject=Consulta%20de%20proyecto`}>{CONTACT.email}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--border); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 40px; align-items: end; }
+  .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px; }
+  .hero-title { max-width: 980px; }
+  .hero-side { padding-bottom: 10px; }
+  .hero-sub { color: var(--text); margin-bottom: 18px; font-size: 1.35rem; max-width: 420px; }
+  .hero-body { color: var(--muted); max-width: 480px; margin-bottom: 28px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero-meta span { position: relative; }
+  .hero-meta span:not(:last-child)::after { content: '/'; position: absolute; right: -14px; color: #555d66; }
+  .section-head { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
+  .work-list { border-top: 1px solid var(--border); }
+  .work-row { display: grid; grid-template-columns: 80px minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.2fr) 70px; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--border); align-items: start; transition: color var(--transition), padding-left var(--transition); }
+  .work-row:hover { padding-left: 6px; }
+  .work-row:hover .work-name { color: var(--accent); }
+  .work-index { color: var(--accent); font-size: 12px; letter-spacing: 0.08em; padding-top: 4px; }
+  .work-name { font-size: 1.35rem; letter-spacing: -0.02em; }
+  .work-cat, .work-outcome { font-size: 15px; line-height: 1.7; }
+  .work-year { font-size: 12px; color: var(--muted); text-align: right; padding-top: 4px; }
+  .cap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border); background: var(--surface); }
+  .cap-item { padding: 28px; border-right: 1px solid var(--border); }
+  .cap-item:last-child { border-right: 0; }
+  .cap-num { font-size: 12px; color: var(--accent); margin-bottom: 24px; letter-spacing: 0.08em; }
+  .cap-title { font-size: 1.25rem; font-weight: 500; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .cap-item p:last-child { font-size: 15px; line-height: 1.75; }
+  .stack-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+  .stack-title { max-width: 560px; }
+  .stack-lead { margin-bottom: 24px; max-width: 640px; }
+  .closing { padding-top: 72px; padding-bottom: 88px; }
+  .closing-inner { display: flex; justify-content: space-between; gap: 32px; align-items: flex-end; }
+  .closing .display-sm { max-width: 760px; }
+  @media (max-width: 1100px) { .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cap-item:nth-child(2) { border-right: 0; } .cap-item:nth-child(1), .cap-item:nth-child(2) { border-bottom: 1px solid var(--border); } }
+  @media (max-width: 980px) { .hero-grid, .stack-grid { grid-template-columns: 1fr; } .work-row { grid-template-columns: 70px minmax(0, 1fr) 60px; grid-template-areas: "index name year" "index cat cat" "index outcome outcome"; } .work-index { grid-area: index; } .work-name { grid-area: name; } .work-cat { grid-area: cat; } .work-outcome { grid-area: outcome; } .work-year { grid-area: year; } .closing-inner { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 640px) { .hero { padding-top: 48px; } .cap-grid { grid-template-columns: 1fr; } .cap-item { border-right: 0; border-bottom: 1px solid var(--border); } .cap-item:last-child { border-bottom: 0; } .work-row { grid-template-columns: 1fr; grid-template-areas: "index" "name" "cat" "outcome" "year"; gap: 8px; } .work-year { text-align: left; } }
+</style>

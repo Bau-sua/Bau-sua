@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, localePath } from '../i18n/utils';
+
+const locale = 'en';
+---
+<BaseLayout
+  title="404 — Bautista Suarez"
+  description="Page not found."
+  locale={locale}
+>
+  <section class="not-found">
+    <div class="container inner">
+      <p class="section-label">404</p>
+      <h1 class="display">{t(locale, '404.title')}</h1>
+      <p class="lead">{t(locale, '404.body')}</p>
+      <a class="btn btn-primary" href={localePath(locale, '/')}>{t(locale, '404.cta')}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found { padding: 96px 0 72px; min-height: 50vh; display: flex; align-items: center; }
+  .inner { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+</style>

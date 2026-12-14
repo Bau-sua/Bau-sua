@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => data.locale === 'en' && data.status === 'published');
+  return projects.map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<CaseStudyLayout
+  locale="en"
+  title={project.data.title}
+  tagline={project.data.tagline}
+  index={project.data.index}
+  category={project.data.category}
+  year={project.data.year}
+  role={project.data.role}
+  stack={project.data.stack}
+  cover={project.data.cover}
+  coverAlt={project.data.coverAlt}
+  gallery={project.data.gallery}
+  metrics={project.data.metrics}
+  links={project.data.links}
+>
+  <Content />
+</CaseStudyLayout>

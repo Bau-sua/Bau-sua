@@ -1,0 +1,40 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  note?: string;
+}
+const { label, value, note } = Astro.props;
+---
+<div class="metric">
+  <p class="metric-value">{value}</p>
+  <p class="metric-label">{label}</p>
+  {note && <p class="metric-note">{note}</p>}
+</div>
+<style>
+  .metric {
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+  }
+  .metric-value {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .metric-label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+  }
+  .metric-note {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #8d969f;
+    line-height: 1.7;
+  }
+</style>
