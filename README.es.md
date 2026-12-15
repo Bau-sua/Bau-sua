@@ -25,7 +25,7 @@ Convierto datos desordenados en decisiones claras: analisis exploratorio, modelo
 
 ## Trayectoria
 
-Autodidacta. Tres anos de ingenieria backend, un ano de analisis de datos y un ano de ingenieria de IA, hoy enfocado en ciencia de datos.
+Autodidacta. Tres años de ingenieria backend, un año de analisis de datos y un año de ingenieria de IA, hoy enfocado en ciencia de datos.
 
 ## En otros lados
 
