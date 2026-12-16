@@ -34,16 +34,16 @@ const toc = p.locale === 'es'
       { href: '#the-data', label: t(p.locale, 'project.data') },
       { href: '#the-approach', label: t(p.locale, 'project.approach') },
       { href: '#results', label: t(p.locale, 'project.results') },
-      { href: '#limits-next-steps', label: t(p.locale, 'project.learnings') }
+      { href: '#limits--next-steps', label: t(p.locale, 'project.learnings') }
     ];
 const coverCaption = p.locale === 'es'
-  ? 'Dashboard de PumpGuard — flota priorizada por riesgo de falla a 7 dias.'
-  : 'PumpGuard dashboard — fleet prioritized by 7-day failure risk.';
+  ? `Dashboard de ${p.title} - vista general del proyecto.`
+  : `${p.title} dashboard - project overview.`;
 const linksNote = p.locale === 'es' ? 'Links pendientes de publicacion.' : 'Links pending publication.';
 const nextTitle = p.locale === 'es' ? 'Mas casos de estudio en camino.' : 'More case studies are on the way.';
 const nextCopy = p.locale === 'es'
-  ? 'Este portfolio esta hecho para crecer — el proximo proyecto va a entrar aca con el mismo nivel de evidencia.'
-  : 'This portfolio is built to grow — the next project will land here with the same level of evidence.';
+  ? 'Este portfolio esta hecho para crecer: el proximo proyecto va a entrar aca con el mismo nivel de evidencia.'
+  : 'This portfolio is built to grow: the next project will land here with the same level of evidence.';
 ---
 <BaseLayout
   title={`${p.title} — Bautista Suarez`}
