@@ -8,7 +8,7 @@ I turn messy data into clear decisions: exploratory analysis, predictive models,
 
 ## Links
 
-- **Portfolio** - [English](https://bau-sua.github.io/Bau-sua/) · [Espanol](https://bau-sua.github.io/Bau-sua/es/)
+- **Portfolio** - [English](https://bau-sua.github.io/Bau-sua/) · [Español](https://bau-sua.github.io/Bau-sua/es/)
 - **Book a call** - [calendly.com/devbautistasuarez/30min](https://calendly.com/devbautistasuarez/30min)
 - **Email** - [devbautistasuarez@gmail.com](mailto:devbautistasuarez@gmail.com)
 
