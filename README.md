@@ -1,6 +1,6 @@
 # Bautista Suarez
 
-[Espanol](README.es.md) | **English**
+[Español](README.es.md) | **English**
 
 **Data Scientist & Backend Developer** · Argentina (GMT-3)
 
